@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>vinyl.ae</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <span class="disc"></span>
+    <strong>vinyl.ae</strong>
+    <span class="tag">Own it on vinyl</span>
+  </header>
+
+  <nav role="tablist">
+    <button role="tab" data-tab="search" aria-selected="true">Search</button>
+    <button role="tab" data-tab="gift">Gift finder</button>
+    <button role="tab" data-tab="crate">My crate</button>
+    <button role="tab" data-tab="settings" aria-label="Settings">&#9881;</button>
+  </nav>
+
+  <main>
+    <section id="tab-search">
+      <form id="search-form">
+        <input id="q" type="search" placeholder="Album or artist, e.g. Abbey Road" autocomplete="off" autofocus>
+        <button type="submit">Search</button>
+      </form>
+      <p class="hint">Tip: select any album name on a web page, right-click, and choose "Find on vinyl".</p>
+      <div id="search-results" class="results"></div>
+    </section>
+
+    <section id="tab-gift" hidden>
+      <p class="lead">Find a vinyl gift that matches someone's taste. Open their public playlist or profile on Spotify, YouTube Music or Apple Music, then press the button. Or type a few artists they love.</p>
+      <button id="gift-scan" class="wide">Read artists from this page</button>
+      <form id="gift-form">
+        <input id="gift-artists" type="text" placeholder="Artists, separated by commas" autocomplete="off">
+        <button type="submit">Find gifts</button>
+      </form>
+      <div id="gift-status" class="status"></div>
+      <div id="gift-results" class="results"></div>
+    </section>
+
+    <section id="tab-crate" hidden>
+      <p class="lead">Records you saved. Sold-out ones have a WhatsApp button so the vinyl.ae team can tell you when they're back.</p>
+      <div id="crate-list" class="results"></div>
+    </section>
+
+    <section id="tab-settings" hidden>
+      <label class="row">Shop in
+        <select id="country">
+          <option value="">Detect automatically</option>
+          <option value="AE">United Arab Emirates</option>
+          <option value="SA">Saudi Arabia</option>
+          <option value="KW">Kuwait</option>
+          <option value="QA">Qatar</option>
+          <option value="BH">Bahrain</option>
+          <option value="OM">Oman</option>
+        </select>
+      </label>
+      <label class="row check"><input id="badge" type="checkbox"> Show the "on vinyl" badge while music plays</label>
+      <p class="hint">Your saved crate stays in this browser. The extension only sends search words to vinyl.ae and arabicvinyls.com. <a href="https://www.vinyl.ae/pages/chrome-extension-privacy?utm_source=chrome-extension&utm_medium=extension&utm_campaign=settings" target="_blank" rel="noopener">Privacy</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <a id="shop-link" href="https://www.vinyl.ae/?utm_source=chrome-extension&utm_medium=extension&utm_campaign=popup" target="_blank" rel="noopener">Visit vinyl.ae</a>
+    <a href="https://www.arabicvinyls.com/?utm_source=chrome-extension&utm_medium=extension&utm_campaign=popup" target="_blank" rel="noopener">Arabic Vinyls</a>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

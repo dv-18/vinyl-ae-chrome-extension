@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "vinyl.ae: Own It on Vinyl",
+  "short_name": "vinyl.ae",
+  "version": "1.0.0",
+  "description": "See if the album you're streaming is on vinyl, search any album with a right-click, and find vinyl gifts that match a friend's playlist.",
+  "homepage_url": "https://vinyl.ae/?utm_source=chrome-extension&utm_medium=extension&utm_campaign=homepage",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "vinyl.ae: Own It on Vinyl",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "permissions": ["storage", "contextMenus", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://vinyl.ae/*",
+    "https://www.vinyl.ae/*",
+    "https://arabicvinyls.com/*",
+    "https://www.arabicvinyls.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://open.spotify.com/*",
+        "https://music.youtube.com/*",
+        "https://music.apple.com/*"
+      ],
+      "js": ["src/content/ui.js", "src/content/player.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
